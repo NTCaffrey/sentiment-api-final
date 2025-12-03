@@ -23,3 +23,14 @@ A simple Node.js REST API that uses Azure OpenAI (`gpt-4.1`) to perform sentimen
 ├─ package.json
 └─ package-lock.json
 ```
+
+## Endpoints
+
+### GET /
+
+Basic health check.
+
+**Response:**
+
+```json
+{ "status": "ok", "service": "sentiment-api" }

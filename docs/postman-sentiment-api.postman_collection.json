@@ -1,0 +1,94 @@
+{
+"info": {
+    "name": "FreeFuse Sentiment API",
+    "_postman_id": "11111111-2222-3333-4444-555555555555",
+    "description": "Collection for testing the FreeFuse Sentiment API (health, sentiment analysis, history).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+},
+"item": [
+    {
+    "name": "GET / (Root Health)",
+    "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+        "raw": "{{baseUrl}}/",
+        "host": ["{{baseUrl}}"],
+        "path": [""]
+        }
+    }
+    },
+    {
+    "name": "GET /health",
+    "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+        "raw": "{{baseUrl}}/health",
+        "host": ["{{baseUrl}}"],
+        "path": ["health"]
+        }
+    }
+    },
+    {
+    "name": "POST /sentiment (Valid)",
+    "request": {
+        "method": "POST",
+        "header": [
+        {
+            "key": "Content-Type",
+            "value": "application/json"
+        }
+        ],
+        "body": {
+        "mode": "raw",
+        "raw": "{\n  \"text\": \"I absolutely love this movie!\"\n}"
+        },
+        "url": {
+        "raw": "{{baseUrl}}/sentiment",
+        "host": ["{{baseUrl}}"],
+        "path": ["sentiment"]
+        }
+    }
+    },
+    {
+    "name": "POST /sentiment (Invalid - Missing text)",
+    "request": {
+        "method": "POST",
+        "header": [
+        {
+            "key": "Content-Type",
+            "value": "application/json"
+        }
+        ],
+        "body": {
+        "mode": "raw",
+        "raw": "{ }"
+        },
+        "url": {
+        "raw": "{{baseUrl}}/sentiment",
+        "host": ["{{baseUrl}}"],
+        "path": ["sentiment"]
+        }
+    }
+    },
+    {
+    "name": "GET /sentiment (History)",
+    "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+        "raw": "{{baseUrl}}/sentiment",
+        "host": ["{{baseUrl}}"],
+        "path": ["sentiment"]
+        }
+    }
+    }
+],
+"variable": [
+    {
+    "key": "baseUrl",
+    "value": "http://localhost:3000"
+    }
+]
+}
