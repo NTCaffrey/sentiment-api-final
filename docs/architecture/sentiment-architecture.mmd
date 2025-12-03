@@ -1,0 +1,12 @@
+flowchart TD
+    A[Client UI / Postman / VS Code REST Client] --> B[Express API - server.js]
+
+    subgraph APILayer[API Layer]
+        B --> C[MongoDB Atlas\n(Mongoose)]
+        B --> D[Azure OpenAI GPT-4.1\n/chat/completions]
+    end
+
+    C --> B
+    D --> B
+
+    B --> E[JSON Sentiment Response]

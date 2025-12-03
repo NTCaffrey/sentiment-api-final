@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: FreeFuse Sentiment API
+  version: 1.0.0
+  description: REST API using Azure OpenAI and MongoDB for sentiment analysis.
+
+servers:
+  - url: http://localhost:3000
+    description: Local development
+
+paths:
+  /:
+    get:
+      summary: Root health check
+      responses:
+        '200':
+          description: Service status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: sentiment-api
+
+  /health:
+    get:
+      summary: Detailed health check
+      responses:
+        '200':
+          description: Service status with timestamp
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  service:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /sentiment:
+    post:
+      summary: Analyze sentiment for input text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - text
+              properties:
+                text:
+                  type: string
+                  example: I absolutely love this movie!
+      responses:
+        '201':
+          description: Sentiment analysis result created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SentimentSummary'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Missing or invalid "text" field
+        '500':
+          description: Server error
+
+    get:
+      summary: Get recent sentiment analysis results
+      responses:
+        '200':
+          description: List of sentiment results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SentimentResult'
+
+components:
+  schemas:
+    SentimentSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 6790c2eaf9c0f4dcd86019e0
+        text:
+          type: string
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        score:
+          type: number
+          minimum: -1
+          maximum: 1
+        createdAt:
+          type: string
+          format: date-time
+
+    SentimentResult:
+      type: object
+      properties:
+        _id:
+          type: string
+        text:
+          type: string
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        score:
+          type: number
+          minimum: -1
+          maximum: 1
+        rawResponse:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        __v:
+          type: integer
