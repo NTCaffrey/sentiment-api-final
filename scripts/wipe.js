@@ -1,9 +1,8 @@
 // scripts/wipe.js
-require('dotenv').config();
-const mongoose = require('mongoose');
-const SentimentResult = require('../models/SentimentResult');
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import SentimentResult from '../models/SentimentResult.js';
 
-async function run() {
 const uri = process.env.MONGODB_URI;
 if (!uri) {
     console.error('❌ MONGODB_URI is not set in .env');
@@ -23,6 +22,3 @@ try {
     console.log('🔌 Disconnected from MongoDB.');
     process.exit(0);
 }
-}
-
-run();

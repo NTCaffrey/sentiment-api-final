@@ -1,6 +1,6 @@
 // scripts/build-diagram.js
-const { exec } = require('child_process');
-const path = require('path');
+const { exec } = require('node:child_process');
+const path = require('node:path');
 
 const input = path.join(__dirname, '..', 'docs', 'architecture', 'sentiment-architecture.mmd');
 const output = path.join(__dirname, '..', 'docs', 'architecture', 'sentiment-architecture.png');

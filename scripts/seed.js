@@ -3,7 +3,6 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const SentimentResult = require('../models/SentimentResult');
 
-async function run() {
 const uri = process.env.MONGODB_URI;
 if (!uri) {
     console.error('❌ MONGODB_URI is not set in .env');
@@ -28,7 +27,7 @@ try {
     {
         text: 'The movie was okay, nothing special.',
         sentiment: 'neutral',
-        score: 0.0,
+        score: 0,
         rawResponse: { source: 'seed', note: 'sample neutral sentiment' }
     },
     {
@@ -47,6 +46,3 @@ try {
     console.log('🔌 Disconnected from MongoDB.');
     process.exit(0);
 }
-}
-
-run();
